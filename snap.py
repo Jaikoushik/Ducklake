@@ -1,4 +1,7 @@
 import duckdb
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # Same config as your existing DuckLake
 PG_DBNAME = "duck"
@@ -8,8 +11,8 @@ PG_USER = "postgres"
 PG_PASSWORD = "koushik"
 DATA_PATH = "s3://hcp-c89e4c82-162c-4e90-b3ee-885913857491/duck"
 AWS_REGION = "us-east-1"
-READ_KEY = "AKIAQNULY3IKJ3MAVNET"
-READ_SECRET = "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"
+READ_KEY = os.getenv("READ_KEY")
+READ_SECRET = os.getenv("READ_KEY_SECRET")
 
 con = duckdb.connect()
 

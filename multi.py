@@ -1,6 +1,8 @@
 import duckdb
 import glob
 import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # ========= CONFIG =========
 PG_DBNAME = "ducklake"
@@ -15,10 +17,10 @@ CSV_PATTERN = os.path.join(CSV_DIR, "*.csv")  # All CSV files in directory
 
 DATA_PATH = "s3://hcp-c89e4c82-162c-4e90-b3ee-885913857491/duckdb"
 AWS_REGION = "us-east-1"
-WRITE_KEY = "AKIAQNULY3IKEK2NUMPF"
-WRITE_SECRET = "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"
-READ_KEY = "AKIAQNULY3IKJ3MAVNET"
-READ_SECRET = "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"
+WRITE_KEY = os.getenv("WRITE_KEY")
+WRITE_SECRET = os.getenv("WRITE_KEY_SECRET")
+READ_KEY = os.getenv("READ_KEY")
+READ_SECRET = os.getenv("READ_KEY_SECRET")
 
 con = duckdb.connect()
 
